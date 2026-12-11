@@ -18,64 +18,64 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ═══════════════════════════════════════════════════════════
-   Theme: 百川AI漫剧 — sci-tech navy / cyan / violet.
-   Dark cockpit first; cyan is the action accent.
+   Theme: 灵瑞集 AI 漫剧 — jade garden / warm paper / ink.
+   The studio should feel like a living story archive, not a cockpit.
    Toggle via `.dark` class on <html>.
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  --background: #f4f7ff;
-  --foreground: #0b1026;
-  --card: #ffffff;
-  --card-foreground: #0b1026;
-  --popover: #ffffff;
-  --popover-foreground: #0b1026;
-  --primary: oklch(0.5800 0.1400 240.0000);
-  --primary-foreground: #ffffff;
-  --secondary: #e8eefc;
-  --secondary-foreground: #0b1026;
-  --muted: #e8eefc;
-  --muted-foreground: #4b5678;
-  --accent: #e8eefc;
-  --accent-foreground: #0b1026;
+  --background: #f8f5e9;
+  --foreground: #263b2c;
+  --card: #fffdf6;
+  --card-foreground: #263b2c;
+  --popover: #fffdf6;
+  --popover-foreground: #263b2c;
+  --primary: oklch(0.52 0.12 151);
+  --primary-foreground: #fffdf6;
+  --secondary: #e8efdc;
+  --secondary-foreground: #2f523c;
+  --muted: #eef2e4;
+  --muted-foreground: #728171;
+  --accent: #f1dfad;
+  --accent-foreground: #5a4622;
   --destructive: oklch(0.6257 0.2058 29.0773);
   --destructive-foreground: #ffffff;
   --success: oklch(0.6800 0.1620 150.0000);
   --success-foreground: #ffffff;
   --warning: oklch(0.7500 0.1600 75.0000);
   --warning-foreground: #171717;
-  --border: #d5def2;
-  --input: #d5def2;
-  --ring: oklch(0.5800 0.1400 240.0000);
-  --chart-1: oklch(0.5800 0.1400 240.0000);
-  --chart-2: oklch(0.5800 0.1800 300.0000);
-  --chart-3: oklch(0.6200 0.2000 330.0000);
-  --chart-4: oklch(0.7200 0.1400 80.0000);
-  --chart-5: oklch(0.6200 0.1000 260.0000);
-  --sidebar: #f4f7ff;
-  --sidebar-foreground: #0b1026;
-  --sidebar-primary: oklch(0.5800 0.1400 240.0000);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8eefc;
-  --sidebar-accent-foreground: #0b1026;
-  --sidebar-border: #d5def2;
-  --sidebar-ring: oklch(0.5800 0.1400 240.0000);
+  --border: #d8dfc8;
+  --input: #d8dfc8;
+  --ring: oklch(0.52 0.12 151);
+  --chart-1: oklch(0.52 0.12 151);
+  --chart-2: oklch(0.68 0.12 95);
+  --chart-3: oklch(0.64 0.1 35);
+  --chart-4: oklch(0.72 0.12 78);
+  --chart-5: oklch(0.58 0.08 190);
+  --sidebar: #f1f3e7;
+  --sidebar-foreground: #263b2c;
+  --sidebar-primary: oklch(0.52 0.12 151);
+  --sidebar-primary-foreground: #fffdf6;
+  --sidebar-accent: #e4ecd8;
+  --sidebar-accent-foreground: #2f523c;
+  --sidebar-border: #d8dfc8;
+  --sidebar-ring: oklch(0.52 0.12 151);
   --radius: 1rem;
   --tracking-normal: 0em;
   --spacing: 0.25rem;
   --font-family-ui-default: "Noto Sans SC", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, "Segoe UI", sans-serif;
   --font-family-ui-macos: "PingFang SC", "PingFang TC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
-  --bg-rgb: 244 247 255;
-  --surface-rgb: 255 255 255;
-  --border-rgb: 213 222 242;
-  --text-rgb: 11 16 38;
-  --text-muted-rgb: 75 86 120;
-  --accent-rgb: 37 99 235;
-  --ui-surface-panel: rgba(255, 255, 255, 0.96);
-  --ui-surface-modal: #ffffff;
-  --ui-surface-field: #ffffff;
-  --ui-border-soft: rgba(23, 23, 23, 0.08);
-  --ui-border-strong: rgba(23, 23, 23, 0.16);
+  --bg-rgb: 248 245 233;
+  --surface-rgb: 255 253 246;
+  --border-rgb: 216 223 200;
+  --text-rgb: 38 59 44;
+  --text-muted-rgb: 114 129 113;
+  --accent-rgb: 79 133 86;
+  --ui-surface-panel: rgba(255, 253, 246, 0.96);
+  --ui-surface-modal: #fffdf6;
+  --ui-surface-field: #f2f4e9;
+  --ui-border-soft: rgba(53, 83, 52, 0.14);
+  --ui-border-strong: rgba(53, 83, 52, 0.26);
   --canvas-node-input-placeholder: rgba(96, 96, 104, 0.72);
   --canvas-node-input-helper: rgba(104, 104, 112, 0.76);
   --ui-shadow-panel: 0 14px 34px rgba(15, 23, 42, 0.18);
@@ -100,55 +100,54 @@
 }
 
 .dark {
-  /* Sci-tech cockpit: deep navy + cyan action + violet glow. */
-  --background: #07091a;
-  --foreground: oklch(0.9600 0.0150 250.0000);
-  --card: #10132a;
-  --card-foreground: oklch(0.9600 0.0150 250.0000);
-  --popover: #121630;
-  --popover-foreground: oklch(0.9600 0.0150 250.0000);
-  --primary: oklch(0.7800 0.1400 220.0000);
-  --primary-foreground: #06101c;
-  --secondary: #1a1f3d;
-  --secondary-foreground: oklch(0.8800 0.0400 250.0000);
-  --muted: #121630;
-  /* Keep secondary copy readable on navy cockpit (#07091a). */
-  --muted-foreground: #b4c2dc;
-  --accent: #1a1f3d;
-  --accent-foreground: oklch(0.9600 0.0150 250.0000);
+  /* Deep forest mode keeps the same paper-and-jade identity at night. */
+  --background: #17251d;
+  --foreground: #f5f1df;
+  --card: #203329;
+  --card-foreground: #f5f1df;
+  --popover: #253b2d;
+  --popover-foreground: #f5f1df;
+  --primary: oklch(0.74 0.13 145);
+  --primary-foreground: #102219;
+  --secondary: #2d4736;
+  --secondary-foreground: #e3efd8;
+  --muted: #263c2f;
+  --muted-foreground: #b9cbb6;
+  --accent: #5c5834;
+  --accent-foreground: #fff4ce;
   --destructive: oklch(0.6257 0.2058 29.0773);
   --destructive-foreground: oklch(0.9436 0.0051 228.8204);
   --success: oklch(0.7200 0.1520 150.0000);
   --success-foreground: oklch(0.2153 0.0187 235.1251);
   --warning: oklch(0.8800 0.1600 100.0000);
   --warning-foreground: oklch(0.2153 0.0187 235.1251);
-  --border: #2a3158;
-  --input: #2a3158;
-  --ring: oklch(0.7800 0.1400 220.0000);
-  --chart-1: oklch(0.7800 0.1400 220.0000);
-  --chart-2: oklch(0.6800 0.2000 300.0000);
-  --chart-3: oklch(0.7200 0.2200 330.0000);
-  --chart-4: oklch(0.8600 0.1600 100.0000);
-  --chart-5: oklch(0.7000 0.1200 260.0000);
-  --sidebar: #060814;
-  --sidebar-foreground: oklch(0.9600 0.0150 250.0000);
-  --sidebar-primary: oklch(0.7800 0.1400 220.0000);
-  --sidebar-primary-foreground: #06101c;
-  --sidebar-accent: #1a1f3d;
-  --sidebar-accent-foreground: oklch(0.8800 0.0400 250.0000);
-  --sidebar-border: #2a3158;
-  --sidebar-ring: oklch(0.7800 0.1400 220.0000);
-  --bg-rgb: 7 9 26;
-  --surface-rgb: 16 19 42;
-  --border-rgb: 42 49 88;
-  --text-rgb: 232 244 255;
-  --text-muted-rgb: 180 194 220;
-  --accent-rgb: 0 210 255;
-  --ui-surface-panel: rgba(16, 19, 42, 0.88);
-  --ui-surface-modal: rgba(18, 22, 48, 0.98);
-  --ui-surface-field: rgba(10, 12, 28, 0.92);
-  --ui-border-soft: rgba(255, 255, 255, 0.05);
-  --ui-border-strong: rgba(255, 255, 255, 0.12);
+  --border: #3d5843;
+  --input: #3d5843;
+  --ring: oklch(0.74 0.13 145);
+  --chart-1: oklch(0.74 0.13 145);
+  --chart-2: oklch(0.76 0.12 95);
+  --chart-3: oklch(0.72 0.1 35);
+  --chart-4: oklch(0.82 0.13 80);
+  --chart-5: oklch(0.72 0.08 190);
+  --sidebar: #132119;
+  --sidebar-foreground: #f5f1df;
+  --sidebar-primary: oklch(0.74 0.13 145);
+  --sidebar-primary-foreground: #102219;
+  --sidebar-accent: #294332;
+  --sidebar-accent-foreground: #e3efd8;
+  --sidebar-border: #3d5843;
+  --sidebar-ring: oklch(0.74 0.13 145);
+  --bg-rgb: 23 37 29;
+  --surface-rgb: 32 51 41;
+  --border-rgb: 61 88 67;
+  --text-rgb: 245 241 223;
+  --text-muted-rgb: 185 203 182;
+  --accent-rgb: 129 190 119;
+  --ui-surface-panel: rgba(32, 51, 41, 0.9);
+  --ui-surface-modal: rgba(37, 59, 45, 0.98);
+  --ui-surface-field: rgba(20, 37, 28, 0.92);
+  --ui-border-soft: rgba(245, 241, 223, 0.12);
+  --ui-border-strong: rgba(245, 241, 223, 0.24);
   --canvas-node-input-placeholder: rgba(196, 196, 202, 0.68);
   --canvas-node-input-helper: rgba(184, 184, 192, 0.62);
   --ui-shadow-panel: 0 14px 34px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
@@ -1812,10 +1811,10 @@ button:hover .st-keyframe-video-play {
 
 .animeclaw-wordmark__mark-img {
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px rgb(112 66 255 / 0.45));
+  filter: drop-shadow(0 5px 7px rgb(73 107 61 / 0.2));
 }
 
 .animeclaw-wordmark__text-img {
@@ -1828,11 +1827,119 @@ button:hover .st-keyframe-video-play {
 }
 
 .animeclaw-wordmark__name {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  background: linear-gradient(90deg, #e8f4ff 0%, #7dd3fc 45%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  display: block;
+  color: #31523a;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+}
+
+.animeclaw-wordmark__lockup {
+  display: inline-flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.animeclaw-wordmark__tagline {
+  color: #82927b;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dark .animeclaw-wordmark__name {
+  color: #e5f0d4;
+}
+
+.dark .animeclaw-wordmark__tagline {
+  color: #a7bda1;
+}
+
+.lingruiji-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 280px;
+  background: #e8eedc;
+}
+
+.lingruiji-hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  background: linear-gradient(90deg, rgb(248 245 233 / 0.96) 0%, rgb(248 245 233 / 0.78) 33%, rgb(248 245 233 / 0.05) 73%);
+  pointer-events: none;
+}
+
+.lingruiji-hero__art {
+  position: absolute;
+  inset: 0;
+  background: url("/images/lingruiji-world.png") center right / cover no-repeat;
+  opacity: 0.96;
+}
+
+.lingruiji-hero__eyebrow {
+  border: 1px solid #b5c99d;
+  background: rgb(248 245 233 / 0.8);
+  color: #52714f;
+}
+
+.lingruiji-hero__title {
+  color: #2d4933;
+}
+
+.lingruiji-hero__copy {
+  color: #60765f;
+}
+
+.lingruiji-hero__chips {
+  color: #6c8166;
+}
+
+.lingruiji-hero__chips > span {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.65);
+  padding: 6px 12px;
+  box-shadow: 0 2px 8px rgb(65 88 53 / 0.08);
+}
+
+.dark .lingruiji-hero {
+  border-color: #3d5843;
+  background: #21382a;
+}
+
+.dark .lingruiji-hero::after {
+  background: linear-gradient(90deg, rgb(23 37 29 / 0.98) 0%, rgb(23 37 29 / 0.84) 34%, rgb(23 37 29 / 0.08) 76%);
+}
+
+.dark .lingruiji-hero__art {
+  opacity: 0.64;
+  filter: saturate(0.82) brightness(0.76);
+}
+
+.dark .lingruiji-hero__eyebrow {
+  border-color: #526d51;
+  background: rgb(34 57 42 / 0.78);
+  color: #cfe5bf;
+}
+
+.dark .lingruiji-hero__title {
+  color: #eff3dc;
+}
+
+.dark .lingruiji-hero__copy {
+  color: #bdcdb5;
+}
+
+.dark .lingruiji-hero__chips {
+  color: #c7d8b9;
+}
+
+.dark .lingruiji-hero__chips > span {
+  background: rgb(238 244 221 / 0.14);
+  box-shadow: none;
 }

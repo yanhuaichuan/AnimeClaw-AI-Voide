@@ -574,6 +574,10 @@ def wait_for_newapi(cfg: NewApiProvisionerConfig) -> None:
     if not cfg.admin_base_url:
         raise RuntimeError("NEWAPI_ADMIN_BASE_URL is required")
     deadline = time.monotonic() + cfg.init_timeout_ms / 1000
+    unreachable_deadline = time.monotonic() + min(
+        cfg.init_timeout_ms / 1000,
+        float(os.environ.get("NEWAPI_PROVISIONER_UNREACHABLE_GRACE_SECONDS", "30")),
+    )
     last_error: Exception | None = None
     while time.monotonic() < deadline:
         try:
@@ -582,10 +586,27 @@ def wait_for_newapi(cfg: NewApiProvisionerConfig) -> None:
             if res.status_code < 500:
                 return
             last_error = RuntimeError(f"HTTP {res.status_code}")
+        except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+            last_error = exc
+            if time.monotonic() >= unreachable_deadline:
+                raise RuntimeError(
+                    f"NewAPI service is not reachable at {cfg.admin_base_url}; "
+                    "start NewAPI and try again"
+                ) from exc
         except Exception as exc:
             last_error = exc
         time.sleep(1.5)
     raise RuntimeError(f"NewAPI not ready: {last_error}")
+
+
+def newapi_service_available(cfg: NewApiProvisionerConfig) -> bool:
+    """Return a fast health signal for the settings page, without waiting."""
+    try:
+        with httpx.Client(timeout=1.5) as client:
+            response = client.get(f"{cfg.admin_base_url}/api/setup")
+        return response.status_code < 500
+    except httpx.HTTPError:
+        return False
 
 
 def get_newapi_setup_status(cfg: NewApiProvisionerConfig) -> NewApiSetupStatus:
@@ -602,9 +623,17 @@ def get_newapi_setup_status(cfg: NewApiProvisionerConfig) -> NewApiSetupStatus:
     data = response_data(body)
     if not isinstance(data, dict):
         raise RuntimeError(f"get setup status failed: unexpected response {body}")
+    root_initialized = bool(data.get("root_init"))
+    # NewAPI reports `status=true, root_init=false` while the database is ready
+    # but the first administrator still needs to be created. Treat that state
+    # as not initialized; otherwise the provisioner skips /api/setup and waits
+    # forever for an admin row that cannot exist yet.
+    initialized = bool(data.get("status")) and (
+        root_initialized or "root_init" not in data
+    )
     return NewApiSetupStatus(
-        initialized=bool(data.get("status")),
-        root_initialized=bool(data.get("root_init")),
+        initialized=initialized,
+        root_initialized=root_initialized,
         database_type=str(data.get("database_type") or ""),
     )
 
@@ -707,8 +736,11 @@ def wait_for_admin_user(db: NewApiDB, cfg: NewApiProvisionerConfig) -> dict[str,
 
 
 def admin_headers(admin: AdminToken) -> dict[str, str]:
+    token = admin.access_token.strip()
+    if token and not token.lower().startswith("bearer "):
+        token = f"Bearer {token}"
     return {
-        "Authorization": admin.access_token,
+        "Authorization": token,
         "New-Api-User": str(admin.admin_user_id),
     }
 
@@ -761,7 +793,57 @@ def verify_admin_api(cfg: NewApiProvisionerConfig, admin: AdminToken) -> None:
         )
 
 
-def ensure_admin_access_token(cfg: NewApiProvisionerConfig) -> AdminToken:
+def login_admin_via_api(
+    cfg: NewApiProvisionerConfig,
+    credentials: NewApiSetupCredentials,
+) -> AdminToken:
+    username = credentials.username.strip()
+    password = credentials.password
+    if not username or not password:
+        raise RuntimeError(
+            "NewAPI database is not shared with the API process; enter the root "
+            "password so the provisioner can log in through NewAPI"
+        )
+    with httpx.Client(timeout=15) as client:
+        res = client.post(
+            f"{cfg.admin_base_url}/api/user/login",
+            json={"username": username, "password": password},
+        )
+    try:
+        body: Any = res.json()
+    except ValueError:
+        body = res.text
+    if res.status_code >= 400:
+        raise RuntimeError(f"NewAPI admin login failed: HTTP {res.status_code} {body}")
+    require_newapi_success(body, "NewAPI admin login")
+    data = response_data(body)
+    if not isinstance(data, dict):
+        raise RuntimeError("NewAPI admin login failed: missing response data")
+    access_token = str(data.get("access_token") or "").strip()
+    user = data.get("user")
+    admin_user_id = user.get("id") if isinstance(user, dict) else data.get("id")
+    admin_username = user.get("username") if isinstance(user, dict) else username
+    if not access_token or not admin_user_id:
+        raise RuntimeError("NewAPI admin login failed: missing access token or user")
+    return AdminToken(
+        admin_user_id=int(admin_user_id),
+        admin_username=str(admin_username or username),
+        access_token=access_token,
+        token_created=False,
+    )
+
+
+def ensure_admin_access_token(
+    cfg: NewApiProvisionerConfig,
+    credentials: NewApiSetupCredentials | None = None,
+) -> AdminToken:
+    # A local API process and a Docker NewAPI process can legitimately use the
+    # same service while not sharing Docker's named volume. During first-time
+    # setup the password is available, so use NewAPI's supported login API and
+    # avoid blocking on a SQLite file that belongs to another container.
+    if credentials and credentials.username.strip() and credentials.password:
+        wait_for_newapi(cfg)
+        return login_admin_via_api(cfg, credentials)
     db = wait_for_db(cfg)
     try:
         wait_for_newapi(cfg)
@@ -1529,6 +1611,7 @@ def build_provisioner_status() -> dict[str, Any]:
     return {
         "enabled": provisioner_enabled(),
         "adminBaseUrl": cfg.admin_base_url,
+        "serviceAvailable": newapi_service_available(cfg),
         "dbConfigured": bool(cfg.sql_dsn or cfg.sqlite_path),
         "database": build_newapi_database_status(
             sql_dsn=os.environ.get("NEWAPI_SQL_DSN", ""),

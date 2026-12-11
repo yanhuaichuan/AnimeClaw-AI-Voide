@@ -24,10 +24,13 @@ function formatStars(count: number): string {
 
 export function Brand({ className }: { className?: string }) {
   return (
-    <div className={className ?? styles.brand} aria-label="百川Claw">
+    <div className={className ?? styles.brand} aria-label="灵瑞集 AI 漫剧">
       <span className="animeclaw-wordmark">
-        <img className="animeclaw-wordmark__mark-img" src="/brand/logo.png" alt="" />
-        <img className="animeclaw-wordmark__text-img" src="/brand/logo_txt.png" alt="百川AI漫剧" />
+        <img className="animeclaw-wordmark__mark-img" src="/brand/lingruiji-mark.png" alt="" />
+        <span className="animeclaw-wordmark__lockup">
+          <span className="animeclaw-wordmark__name">灵瑞集</span>
+          <span className="animeclaw-wordmark__tagline">AI 漫剧工坊</span>
+        </span>
       </span>
     </div>
   );

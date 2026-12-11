@@ -879,7 +879,7 @@ function FirstTimeEmpty({ onCreate }: { onCreate: () => void }) {
         <div className="size-36 rounded-full bg-primary/25 blur-3xl opacity-70" />
         <div className="absolute inset-0 flex items-center justify-center">
           <img
-            src="/brand/logo.png"
+            src="/brand/lingruiji-mark.png"
             alt=""
             className="size-16 object-contain drop-shadow-[0_0_24px_rgb(112_66_255_/_0.55)]"
           />
@@ -1297,6 +1297,26 @@ function ProjectDashboard() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-1">
+      <section className="lingruiji-hero mb-8 overflow-hidden rounded-[28px] border border-[#d9e2c8] shadow-[0_18px_48px_rgba(76,104,66,0.12)]">
+        <div className="lingruiji-hero__art" aria-hidden="true" />
+        <div className="relative z-10 max-w-[31rem] px-7 py-8 sm:px-10 sm:py-10">
+          <div className="lingruiji-hero__eyebrow mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium backdrop-blur-sm">
+            <span className="size-1.5 rounded-full bg-[#dfae4e] shadow-[0_0_0_4px_rgba(223,174,78,0.14)]" />
+            灵瑞集 · AI 漫剧工作台
+          </div>
+          <h1 className="lingruiji-hero__title max-w-[23rem] text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.045em]">
+            把灵感，养成一部漫剧
+          </h1>
+          <p className="lingruiji-hero__copy mt-4 max-w-[27rem] text-sm leading-7 sm:text-[15px]">
+            从一颗种子开始，收集角色、场景与镜头，让每个故事在灵瑞集里自然生长。
+          </p>
+          <div className="lingruiji-hero__chips mt-6 flex flex-wrap items-center gap-3 text-xs">
+            <span className="rounded-full bg-white/65 px-3 py-1.5 shadow-sm">角色圣经</span>
+            <span className="rounded-full bg-white/65 px-3 py-1.5 shadow-sm">分镜编排</span>
+            <span className="rounded-full bg-white/65 px-3 py-1.5 shadow-sm">连续性守护</span>
+          </div>
+        </div>
+      </section>
       {/* Header strip */}
       <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="max-w-xl">

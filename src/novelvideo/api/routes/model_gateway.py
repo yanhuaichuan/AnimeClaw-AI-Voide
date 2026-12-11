@@ -736,7 +736,7 @@ async def init_custom_newapi(body: NewApiInitBody = NewApiInitBody()) -> dict[st
         require_ce_gateway_management()
         cfg = _get_provisioner_config_from_request(body.new_api_base_url, body.database)
         setup_status = ensure_newapi_setup(cfg, _setup_credentials_from_request(body))
-        admin = ensure_admin_access_token(cfg)
+        admin = ensure_admin_access_token(cfg, _setup_credentials_from_request(body))
         token_name = (
             body.token_name or cfg.relay_token_name
         ).strip() or cfg.relay_token_name

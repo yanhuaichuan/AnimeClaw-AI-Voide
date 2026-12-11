@@ -88,6 +88,7 @@ export interface SavedEmbeddingModelConfig {
 
 export interface ModelGatewayProvisionerConfig {
   enabled: boolean;
+  serviceAvailable?: boolean;
   adminBaseUrl: string;
   dbConfigured: boolean;
   adminUsername: string;

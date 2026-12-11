@@ -62,6 +62,21 @@ if [ -f ".env" ]; then
   set +a
 fi
 
+# The local custom gateway is a real NewAPI service, not just a settings flag.
+# Start the bundled Docker gateway when the user runs the all-in-one local
+# launcher. Existing services are reused; if Docker is unavailable we keep
+# starting the API so official-mode users can still work.
+newapi_admin_url="${NEWAPI_ADMIN_BASE_URL:-http://127.0.0.1:3000}"
+if [ "${NEWAPI_PROVISIONER_ENABLED:-true}" = "true" ] && \
+  [[ "$newapi_admin_url" == http://127.0.0.1:* || "$newapi_admin_url" == http://localhost:* ]] && \
+  [ "${NEWAPI_AUTOSTART:-true}" != "false" ]; then
+  if [ -x "scripts/start-newapi.sh" ]; then
+    if ! scripts/start-newapi.sh; then
+      echo "Warning: bundled NewAPI is not running. Custom mode initialization will stay unavailable." >&2
+    fi
+  fi
+fi
+
 # Force standalone CE mode. Empty strings intentionally override any .env values.
 export ST_EDITION=ce
 export ST_CONTROL_PLANE_DSN=

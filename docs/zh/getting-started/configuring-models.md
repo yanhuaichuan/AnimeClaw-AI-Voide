@@ -67,6 +67,8 @@ docker compose -f docker-compose.selfhosted.yml up -d --build
 
 仓库编排已经启用设置页所需的初始化和渠道管理能力。内置 NewAPI 的 SQLite 数据保存在 Compose 的 `newapi-data` 卷中；NewAPI 容器内路径是 `/data/one-api.db`，DramaClaw API 通过共享卷中的 `/newapi-data/one-api.db` 管理它。通常不需要手动填写 SQLite 路径或数据库 DSN。
 
+如果你用 `uv run novelvideo api` + `pnpm dev` 分开启动本地服务，请改用 `scripts/start-ce.sh`。它会在 Docker Desktop 可用时自动启动 NewAPI，并把 `state/local/newapi` 挂载为 NewAPI 的 SQLite 目录；否则设置页会明确提示 NewAPI 未启动，不会再长时间假死。若 NewAPI 和 DramaClaw API 使用不同的 Docker 数据卷，首次初始化时输入 root 密码即可通过 NewAPI 管理 API 完成登录。
+
 ### 2. 初始化本地 NewAPI
 
 打开 **自定义**。如果状态为“等待初始化”：

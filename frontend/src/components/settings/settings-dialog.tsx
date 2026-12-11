@@ -1068,6 +1068,9 @@ function CustomGatewayPanel({
 
   const databaseStatus = config?.provisioner?.database;
   const databaseReady = Boolean(databaseStatus?.available);
+  const serviceReady = Boolean(
+    databaseReady || config?.provisioner?.serviceAvailable,
+  );
   const customConfigured = Boolean(config?.custom?.configured);
 
   return (
@@ -1095,7 +1098,9 @@ function CustomGatewayPanel({
         <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
           {databaseReady
             ? t("settings.modelConfig.custom.sqliteReady")
-            : t("settings.modelConfig.custom.sqliteWaiting")}
+            : serviceReady
+              ? t("settings.modelConfig.custom.sqliteServiceReady")
+              : t("settings.modelConfig.custom.sqliteWaiting")}
         </p>
       </div>
 
@@ -1161,7 +1166,7 @@ function CustomGatewayPanel({
           type="button"
           size="sm"
           onClick={handleInit}
-          disabled={loading || initCustom.isPending}
+          disabled={loading || initCustom.isPending || !serviceReady}
         >
           {initCustom.isPending ? (
             <Loader2 className="size-3.5 animate-spin" />

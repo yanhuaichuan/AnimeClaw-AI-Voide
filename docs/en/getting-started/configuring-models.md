@@ -67,6 +67,8 @@ It starts the DramaClaw API, web frontend, and bundled NewAPI. DramaClaw normall
 
 The repository compose file enables the setup and channel-management features required by the settings UI. The bundled NewAPI SQLite database is stored in the Compose `newapi-data` volume. Its path is `/data/one-api.db` inside the NewAPI container, while the DramaClaw API manages it through the shared `/newapi-data/one-api.db` mount. Normally you do not enter a SQLite path or DSN manually.
 
+If you run the API and frontend separately with `uv run novelvideo api` and `pnpm dev`, use `scripts/start-ce.sh` instead. When Docker Desktop is available it starts NewAPI automatically and bind-mounts `state/local/newapi` as NewAPI's SQLite directory. If the gateway is missing, Settings now reports that directly instead of appearing stuck. When NewAPI and DramaClaw use different Docker volumes, entering the root password during first-time setup lets the provisioner authenticate through NewAPI's management API.
+
 ### 2. Initialize Local NewAPI
 
 Open **Custom**. When it shows “Initialization required”:

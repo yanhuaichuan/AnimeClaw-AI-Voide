@@ -32,17 +32,16 @@ export function BrandLockup({ value }: {
     : null;
   return (
     <span className="flex min-w-0 shrink-0 items-center">
-      <span className="animeclaw-wordmark" aria-label="百川AI漫剧">
+      <span className="animeclaw-wordmark" aria-label="灵瑞集 AI 漫剧">
         <img
           className="animeclaw-wordmark__mark-img"
-          src="/brand/logo.png"
+          src="/brand/lingruiji-mark.png"
           alt=""
         />
-        <img
-          className="animeclaw-wordmark__text-img"
-          src="/brand/logo_txt.png"
-          alt="百川AI漫剧"
-        />
+        <span className="animeclaw-wordmark__lockup">
+          <span className="animeclaw-wordmark__name">灵瑞集</span>
+          <span className="animeclaw-wordmark__tagline">AI 漫剧工坊</span>
+        </span>
       </span>
       {organizationBrand ? (
         <OrganizationBrand key={organizationBrand.updatedAt} logoUrl={organizationBrand.logoUrl} />

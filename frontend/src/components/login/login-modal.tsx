@@ -81,9 +81,12 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
             <section className={styles.loginPanel}>
               <div className={styles.loginPanelInner}>
                 <header className={styles.loginPanelHeader}>
-                  <span className="animeclaw-wordmark" aria-label="百川AI漫剧">
-                    <img className="animeclaw-wordmark__mark-img" src="/brand/logo.png" alt="" />
-                    <img className="animeclaw-wordmark__text-img" src="/brand/logo_txt.png" alt="百川AI漫剧" />
+                  <span className="animeclaw-wordmark" aria-label="灵瑞集 AI 漫剧">
+                    <img className="animeclaw-wordmark__mark-img" src="/brand/lingruiji-mark.png" alt="" />
+                    <span className="animeclaw-wordmark__lockup">
+                      <span className="animeclaw-wordmark__name">灵瑞集</span>
+                      <span className="animeclaw-wordmark__tagline">AI 漫剧工坊</span>
+                    </span>
                   </span>
                   <h2 className={styles.loginPanelTitle}>{t("auth.modal.title")}</h2>
                   <p className={styles.loginPanelSubtitle}>{t("auth.modal.subtitle")}</p>
